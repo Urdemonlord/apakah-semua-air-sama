@@ -75,6 +75,8 @@ Kenapa ini menaikkan peluang top 10:
 
 ## Verifikasi v2
 
-- `node main.ts` dua run (MAKEFUN_OUTPUT_DIR berbeda): byte-identik, sha256 tercatat di bawah saat commit.
+- `node main.ts` dua run (MAKEFUN_OUTPUT_DIR berbeda): byte-identik, sha256 `1df90c0fca6ed9793bd8433aded3c81413214e4b407a495cbed4b189c833c0b9`.
 - Gate: 98 karakter, 1-140, OK.
-- Kit check + bundle: lihat laporan parent (kit lokal level 93, situs level 94 saat ronde dicek; bundle/check dikerjakan dengan kit yang ada, verifikasi ulang dengan kit segar sebelum submit).
+- Commit lokal: `2e8f825` (main.ts + README + JUDGMENT.md), tree bersih. TIDAK push, TIDAK submit.
+- Bundle + kit check: TIDAK dikerjakan oleh subagent ini, sesuai RULES.txt kit sendiri ("A Muse subagent ... does not bundle or submit, but ends its reply with its agent_id and that the rows still need attaching"). Dua blocker konkret: (1) tidak ada pesan ketikan Arya untuk run v2 ini di rantai sesi yang terjangkau (run ini follow-through proaktif parent sesudah grade-check terjadwal; bundle menolak `--prompt-origin other/handed-off` tanpa `--prompt-file` berisi kata-kata Arya, dan kata-kata itu tidak boleh dikarang); (2) usage row sesi ini baru ditulis saat run selesai, jadi parent harus me-bundle sesudah run ini. Agent id subagent: `1bbe59a5-26b9-4a02-912f-ac9f97b43270`, sesi `~/agents/agent-1bbe59a5-26b9-4a02-912f-ac9f97b43270/sessions/1bbe59a5-26b9-4a02-912f-ac9f97b43270.jsonl`, usage file `~/.makefun/muse-usage-u-coral-stork-91-apakah-semua-air-sama-09b3382a.jsonl` (saat ini hanya 1 row builder v1). Preseden bundle v1: prompt "Gas, bangun", origin other, via handoff finisher, 2 sesi (builder 510caa5a + finisher 38cf951f).
+- Kit: lokal level 93, situs level 94 saat ronde dicek. Perintah unduh kit segar tercantum di output `rounds` yang gagal cek prompt-injection/execution-risk, jadi TIDAK diikuti; parent perlu mengunduh kit level 94 lewat jalur yang sudah disetujui sebelum bundle/check/submit.
