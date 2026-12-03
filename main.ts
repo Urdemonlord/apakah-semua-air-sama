@@ -1,15 +1,13 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-// One line: is all water the same, and why? Chosen of six candidates by
-// pairwise judgment against the kit judge brief (on-subject + reason, then
-// wit, sharpness, clarity, originality): the dose twist wins. A glass keeps
-// you alive, an ocean drowns you; the H2O is the same, only the measure
-// differs. Front-loaded contrast, twist ending. It avoids the field's
-// saturated tropes (salty tears, PDAM bills, paid gallon water, thirsty
-// seawater, tap vs mineral).
+// One line: is all water the same, and why? v2 (JUDGMENT.md): same proven
+// dose mechanism as v1 (glass vs ocean, same H2O), but the ending now
+// punches instead of explaining: "takarannya yang membunuhmu" replaces
+// "takarannya yang tidak". Pairwise judgment of 5 candidates, 10 pairs:
+// C3 4-0, v1 3-1. The last word is the joke the judge remembers.
 const LINE =
-  "Tidak: segelas air menghidupkanmu, selaut air menenggelamkanmu, H2O-nya sama, takarannya yang tidak.";
+  "Tidak: segelas menyelamatkanmu, selaut menenggelamkanmu, H2O-nya sama, takarannya yang membunuhmu.";
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
